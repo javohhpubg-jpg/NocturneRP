@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "Character": {
+      "title": "Roleplay Character",
+      "description": "Custom AI roleplay character with full personality, scenario, example dialogues, strict system prompt, style, tone, and temperature configuration.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photo": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "firstGreeting": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "personality": {
+          "type": "string",
+          "maxLength": 160000
+        },
+        "scenario": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "exampleDialogues": {
+          "type": "string",
+          "maxLength": 130000
+        },
+        "systemPrompt": {
+          "type": "string",
+          "maxLength": 130000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Character attribute tags from allowed vocabulary"
+        },
+        "speakingStyle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tone": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "photo",
+        "bio",
+        "firstGreeting",
+        "personality",
+        "scenario",
+        "exampleDialogues",
+        "systemPrompt",
+        "tags",
+        "speakingStyle",
+        "tone",
+        "temperature",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPersona": {
+      "title": "User Roleplay Persona",
+      "description": "User profile for roleplay containing name, photo, up to 6000-word personality, and character tags.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photo": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "personality": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "tags": {
+          "type": "array",
+          "description": "User persona tags from allowed vocabulary"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "photo",
+        "personality",
+        "tags",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "Roleplay Chat Session",
+      "description": "Roleplay conversation session linking a user and a character.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "characterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "personaId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "characterId",
+        "personaId",
+        "title",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "Roleplay Chat Message",
+      "description": "Single message inside a roleplay chat session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "chatId",
+        "role",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/Character" },
+      "description": "User-owned roleplay character definitions."
+    },
+    "/userPersonas/{personaId}": {
+      "schema": { "$ref": "#/entities/UserPersona" },
+      "description": "User-owned roleplay personas."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User-owned roleplay chat sessions."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user-owned roleplay chat session."
+    }
+  }
+}

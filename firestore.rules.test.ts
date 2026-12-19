@@ -1,0 +1,97 @@
+/**
+ * Dirty Dozen Security Specification Verification Suite for Firestore Rules.
+ * Covers all 12 adversarial payloads against /characters, /userPersonas, /chats, and /chats/{id}/messages.
+ */
+export const dirtyDozenPayloads = [
+  {
+    name: '1. Unauthenticated character read',
+    auth: null,
+    operation: 'get',
+    path: '/characters/char_1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Cross-user character update',
+    auth: { uid: 'attacker', token: { email_verified: true } },
+    operation: 'update',
+    path: '/characters/char_victim',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Identity spoofing on character create',
+    auth: { uid: 'attacker', token: { email_verified: true } },
+    operation: 'create',
+    path: '/characters/char_spoof',
+    data: { id: 'char_spoof', ownerId: 'victim' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Shadow field injection on userPersona create',
+    auth: { uid: 'user1', token: { email_verified: true } },
+    operation: 'create',
+    path: '/userPersonas/persona_1',
+    data: { id: 'persona_1', ownerId: 'user1', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. ID poisoning with oversized or invalid characters',
+    auth: { uid: 'user1', token: { email_verified: true } },
+    operation: 'create',
+    path: '/characters/bad$id',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Unverified email write blocked',
+    auth: { uid: 'user1', token: { email_verified: false } },
+    operation: 'create',
+    path: '/characters/char_unverified',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Client timestamp spoofing on createdAt',
+    auth: { uid: 'user1', token: { email_verified: true } },
+    operation: 'create',
+    path: '/characters/char_time',
+    data: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Immutable ownerId tampering on update',
+    auth: { uid: 'user1', token: { email_verified: true } },
+    operation: 'update',
+    path: '/characters/char_1',
+    data: { ownerId: 'user2' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Orphaned chat creation referencing unowned character',
+    auth: { uid: 'attacker', token: { email_verified: true } },
+    operation: 'create',
+    path: '/chats/chat_orphan',
+    data: { id: 'chat_orphan', ownerId: 'attacker', characterId: 'victim_char' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Master Gate bypass on subcollection message',
+    auth: { uid: 'attacker', token: { email_verified: true } },
+    operation: 'create',
+    path: '/chats/victim_chat/messages/msg_1',
+    data: { id: 'msg_1', ownerId: 'attacker', chatId: 'victim_chat', role: 'user', content: 'hi' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Value poisoning on temperature and disallowed tags',
+    auth: { uid: 'user1', token: { email_verified: true } },
+    operation: 'create',
+    path: '/characters/char_poison',
+    data: { temperature: 99, tags: ['HackedTag'] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Blanket list query without ownerId filter',
+    auth: { uid: 'user1', token: { email_verified: true } },
+    operation: 'list',
+    path: '/characters',
+    expected: 'PERMISSION_DENIED',
+  },
+];

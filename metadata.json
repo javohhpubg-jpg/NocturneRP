@@ -1,0 +1,8 @@
+{
+  "name": "Nocturne RP",
+  "description": "Minimalist dark-mode romantic roleplay AI chat powered by Gemini with strict character, scenario, system prompt, and user persona adherence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
